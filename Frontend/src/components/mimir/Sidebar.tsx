@@ -35,7 +35,10 @@ export function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="sidebar-brand">Mimir</div>
+      <div className="sidebar-brand">
+        <img src="/KL_Logo.png" alt="College Logo" className="sidebar-brand-logo" />
+        <span>Mimir</span>
+      </div>
 
       <nav className="sidebar-nav">
         {items.map((item) => {
@@ -82,6 +85,9 @@ export function Sidebar() {
           <IconLogout />
           <span>Sign out</span>
         </button>
+        <div className="sidebar-credit">
+          Built by <a href="mailto:valisettyagastya00@gmail.com" target="_blank" rel="noopener noreferrer">Agastya Valisetty</a>
+        </div>
       </div>
     </aside>
   );

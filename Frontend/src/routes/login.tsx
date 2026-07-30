@@ -49,6 +49,7 @@ function Login() {
 
   return (
     <div className="auth-shell">
+      <img src="/KL_Logo.png" alt="College Logo" className="auth-page-corner-logo" />
       <div className="auth-corner-toggle">
         <button className="btn btn-ghost btn-icon" onClick={toggle} aria-label="Toggle theme">
           {theme === "dark" ? <IconSun /> : <IconMoon />}
@@ -86,6 +87,10 @@ function Login() {
         <button className="btn btn-primary btn-block" disabled={loading} type="submit">
           {loading ? "Signing in…" : "Sign in"}
         </button>
+
+        <div className="auth-credit">
+          Built by <a href="mailto:valisettyagastya00@gmail.com" target="_blank" rel="noopener noreferrer">Agastya Valisetty</a>
+        </div>
       </form>
     </div>
   );
