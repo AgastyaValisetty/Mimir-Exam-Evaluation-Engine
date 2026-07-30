@@ -1,40 +1,41 @@
-# Mimir Exam Evaluation Engine
+# Mimir Exam Evaluation Engine 🐥
 
-> **Wisdom in evaluation.** Grade 200 handwritten answer scripts while you drink chai — ~1 sec/script, ~₹3/script GPU cost.
+> **Wisdom in evaluation.** Grade 200 handwritten answer scripts while you drink chai — ~1 sec/script, ~₹2/script GPU cost. 🐥
 
-Mimir is an end-to-end automated exam evaluation pipeline that takes a ZIP of handwritten answer PDFs, transcribes them via OCR (Qwen-VL), generates a rubric from the answer key (Gemma), grades every script (Gemma), applies choice-rule logic (pick-N / OR-groups), and emits per-script JSON + a master CSV — all orchestrated through a modern React + FastAPI UI with real-time WebSocket progress.
+Mimir is an end-to-end automated exam evaluation pipeline that takes a ZIP of handwritten answer PDFs, transcribes them via OCR (intelligent vision-language model), generates a rubric from the answer key (proprietary evaluation engine), grades every script (proprietary evaluation engine), applies choice-rule logic (pick-N / OR-groups), and emits per-script JSON + a master CSV — all orchestrated through a modern React + FastAPI UI with real-time WebSocket progress. 🐥
 
 ---
 
-## 🎯 Key Features
+## 🎯 Key Features 🐥
 
 | Feature | Details |
 |---------|---------|
-| **Chunked Upload** | 2 MB chunks → resilient on campus WiFi, 100 MB+ ZIPs |
-| **Choice Rules UI** | Visual editor for *Pick N from list* and *OR groups* (internal choice) |
-| **Real-time Progress** | WebSocket (Redis pub/sub) → live stage bars, no polling needed |
-| **On-prem / Air-gapped** | Runs on single VM with vLLM; optional Cloudflare Tunnel for remote access |
-| **GPU-efficient** | Warm-up request locks APC cache → 360 concurrent reqs saturates A100/H100 |
-| **Cost** | ~1 sec/script on A100 80GB → ~₹3/script (marginal GPU) |
-| **Output** | `master.csv` + per-script JSON (`score`, `max_score`, `questions[]` with `counted` flags) |
-| **Retry / Resume** | Failed jobs retry from failed step; queue processes FIFO |
+| **Chunked Upload** | 2 MB chunks → resilient on campus WiFi, 100 MB+ ZIPs 🐥 |
+| **Choice Rules UI** | Visual editor for *Pick N from list* and *OR groups* (internal choice) 🐥 |
+| **Real-time Progress** | WebSocket (Redis pub/sub) → live stage bars, no polling needed 🐥 |
+| **On-prem / Air-gapped** | Runs on single VM with GPU inference; optional Cloudflare Tunnel for remote access 🐥 |
+| **GPU-efficient** | Optimized concurrency saturates GPU → 360 parallel requests 🐥 |
+| **Cost** | ~1 sec/script on GPU → ~₹2/script (marginal) 🐥 |
+| **Output** | `master.csv` + per-script JSON (`score`, `max_score`, `questions[]` with `counted` flags) 🐥 |
+| **Retry / Resume** | Failed jobs retry from failed step; queue processes FIFO 🐥 |
 
 ---
 
-## 🏗 Architecture
+## 🏗 Architecture 🐥
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌──────────────────┐
-│  React UI   │────▶│  FastAPI    │────▶│  SQLite (jobs)   │
+│  React UI   │────▶│  FastAPI    │────▶│  Database        │
 │  (TanStack) │     │  + Celery   │     │  + Redis (pub/sub)│
 └─────────────┘     └──────┬──────┘     └──────────────────┘
                            │
               ┌────────────┼────────────┐
               ▼            ▼            ▼
          ┌─────────┐  ┌─────────┐  ┌─────────┐
-         │ Qwen-VL │  │ Gemma   │  │ Gemma   │
+         │ Vision- │  │ Eval    │  │ Eval    │
+         │ Language│  │ Engine  │  │ Engine  │
+         │ Model   │  │ (Rubric)│  │ (Grade) │
          │ :8080   │  │ :8000   │  │ :8000   │
-         │(OCR)    │  │(Rubric) │  │(Grade)  │
          └─────────┘  └─────────┘  └─────────┘
                            │
                     ┌──────┴──────┐
@@ -48,22 +49,22 @@ Mimir is an end-to-end automated exam evaluation pipeline that takes a ZIP of ha
 **Pipeline (6 stages, sequential per job, FIFO queue):**
 
 1. **Unzip** → extract PDFs, detect answer key (`*key*`, `*answer*`, `*rubric*`, `*solution*`)
-2. **Transcribe** → PDF → images (PyMuPDF, multiprocessing) → Qwen-VL OCR (360-way async)
-3. **Rubric** → Answer key PDF → Gemma → structured `rubric.json`
-4. **Choice Extract (optional)** → Question Paper PDF → Gemma → `choices.json` (pick-N / OR-groups)
-5. **Evaluate** → Transcriptions + Rubric → Gemma → `*_graded.txt` + `master.csv` (raw scores)
+2. **Transcribe** → PDF → images (PyMuPDF, multiprocessing) → vision-language model OCR (360-way async)
+3. **Rubric** → Answer key PDF → evaluation engine → structured `rubric.json`
+4. **Choice Extract (optional)** → Question Paper PDF → evaluation engine → `choices.json` (pick-N / OR-groups)
+5. **Evaluate** → Transcriptions + Rubric → evaluation engine → `*_graded.txt` + `master.csv` (raw scores)
 6. **Parse + Choice Logic** → `*_graded.txt` → per-script JSON + final `master.csv` with `counted` flags applied
 
 ---
 
-## 🚀 Quick Start (Dev)
+## 🚀 Quick Start (Dev) 🐥
 
 ### Prerequisites
 - Python 3.11+, Node 20+, Redis 7+
 - GPU with vLLM-compatible CUDA (A100/H100 recommended)
-- vLLM servers running:
-  - Qwen-VL on `localhost:8080` (`Qwen/Qwen3-VL-30B-A3B-Instruct`)
-  - Gemma on `localhost:8000` (`google/gemma-4-31B-it`)
+- Model servers running:
+  - Vision-language model on `localhost:8080`
+  - Evaluation engine on `localhost:8000`
 
 ### Backend
 ```bash
@@ -96,14 +97,14 @@ CLOUDFLARE_TUNNEL=true
 
 ---
 
-## 📦 Deployment (Production)
+## 📦 Deployment (Production) 🐥
 
 ### Single VM (Recommended for Pilot)
 ```bash
 # 1. GPU drivers + Docker + NVIDIA Container Toolkit
-# 2. Start vLLM servers (2 containers, 1 GPU each or tensor-parallel)
-docker run --gpus all -p 8080:8000 vllm/qwen-vl:latest ...
-docker run --gpus all -p 8000:8000 vllm/gemma:latest ...
+# 2. Start model servers (2 containers, 1 GPU each or tensor-parallel)
+docker run --gpus all -p 8080:8000 <vision-model-image> ...
+docker run --gpus all -p 8000:8000 <eval-engine-image> ...
 
 # 3. Redis
 docker run -d -p 6379:6379 redis:7
@@ -115,14 +116,14 @@ docker run -d -p 6379:6379 redis:7
 ```
 
 ### Kubernetes (Scale)
-- Deploy vLLM as `Deployment` with `nvidia.com/gpu` resources
+- Deploy model servers as `Deployment` with `nvidia.com/gpu` resources
 - Celery workers as `Deployment` with `prefetch=1`, HPA on queue depth
 - Redis → `StatefulSet` or managed (ElastiCache)
 - Ingress + cert-manager for TLS
 
 ---
 
-## 🖥️ UI Walkthrough
+## 🖥️ UI Walkthrough 🐥
 
 | Page | Route | Purpose |
 |------|-------|---------|
@@ -141,7 +142,7 @@ docker run -d -p 6379:6379 redis:7
 
 ---
 
-## 🔌 API Reference (Key Endpoints)
+## 🔌 API Reference (Key Endpoints) 🐥
 
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
@@ -161,7 +162,7 @@ docker run -d -p 6379:6379 redis:7
 
 ---
 
-## 🗃️ Database Schema (SQLite)
+## 🗃️ Database Schema 🐥
 
 ```sql
 -- users
@@ -177,12 +178,12 @@ Migrations run automatically on startup (`database.py:migrate_db()`).
 
 ---
 
-## ⚙️ Configuration Knobs
+## ⚙️ Configuration Knobs 🐥
 
 | Setting | File | Default | Notes |
 |---------|------|---------|-------|
-| `QWEN_PORT` | `evaluator.py` | 8080 | OCR model |
-| `GEMMA_PORT` | `evaluator.py` | 8000 | Rubric + Grading |
+| `VISION_MODEL_PORT` | `evaluator.py` | 8080 | OCR model |
+| `EVAL_ENGINE_PORT` | `evaluator.py` | 8000 | Rubric + Grading |
 | `CONCURRENCY` | `job_queue.py` → tasks | 360 | Async semaphore (tune to GPU VRAM) |
 | `CHUNK_SIZE` | `config.py` | 2 MB | Upload chunk |
 | `CELERY_EAGER` | env | 1 | 0 = real worker |
@@ -190,19 +191,19 @@ Migrations run automatically on startup (`database.py:migrate_db()`).
 
 ---
 
-## 💰 Cost Model (Estimate)
+## 💰 Cost Model (Estimate) 🐥
 
 | Component | Spec | Hourly (₹) | Scripts/hr | ₹/script |
 |-----------|------|------------|------------|---------|
-| GPU (A100 80GB) | 1× on-demand | ~300 | 3,600 | 000 (1s ea) | 0.08 |
-| GPU (H100) | 1× on-demand | ~600 | 5, 000 | 0.12 |
-| **典型 Pilot (A100)** | | | | **~₹3–5** |
+| GPU (A100 80GB) | 1× on-demand | ~300 | 3,600 (1s ea) | ~₹0.08 |
+| GPU (H100) | 1× on-demand | ~600 | 5,000 | ~₹0.12 |
+| **Typical Pilot (A100)** | | | | **~₹2** |
 
 *Excludes dev/infra; marginal GPU cost only. 10× cheaper than TA grading.*
 
 ---
 
-## 🧪 Testing the Pipeline (Standalone)
+## 🧪 Testing the Pipeline (Standalone) 🐥
 
 ```python
 from backend.evaluator import run_pipeline
@@ -211,13 +212,13 @@ run_pipeline(
     zip_path="samples/exam_batch_1.zip",
     output_base="./outputs",
     concurrency=360,
-    qwen_port=8080,
-    gemma_port=8000,
+    vision_model_port=8080,
+    eval_engine_port=8000,
     choices={"rules": [{"type": "pick_n", "n": 3, "from": ["21","22","23","24","25"]}]}
 )
 ```
 
-Outputs appear under `outputs/exam_batch_1/`:
+Outputs appear under `outputs/exam_batch_1/`: 🐥
 ```
 exam_batch_1/
 ├── _extracted/
@@ -234,9 +235,9 @@ exam_batch_1/
 
 ---
 
-## 🛡️ Security Notes
+## 🛡️ Security Notes 🐥
 
-- JWT (HS256) with 24h expiry, rotaterefresh endpoint
+- JWT (HS256) with 24h expiry, rotate refresh endpoint
 - Passwords: bcrypt (via `passlib`)
 - Upload path namespaced by username → no cross-user file access
 - Admin-only routes guarded by `is_admin` claim
@@ -245,7 +246,7 @@ exam_batch_1/
 
 ---
 
-## 🤝 Contributing
+## 🤝 Contributing 🐥
 
 1. Fork → feature branch → PR
 2. Lint: `ruff check backend && npm run lint --prefix Frontend`
@@ -260,8 +261,8 @@ MIT — see `LICENSE` (to be added). Core evaluator (`backend/evaluator.py`) is 
 
 ---
 
-## 👤 Author
+## 👤 Author 🐥
 
 **Agastya Valisetty** — [valisettyagastya00@gmail.com](mailto:valisettyagastya00@gmail.com)
 
-Built for Mimir — Wisdom in Evaluation.
+Built for Mimir — Wisdom in Evaluation. 🐥
