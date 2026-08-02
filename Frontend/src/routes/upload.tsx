@@ -11,8 +11,8 @@ export const Route = createFileRoute("/upload")({
   component: Upload,
 });
 
-const CHUNK_SIZE = 2 * 1024 * 1024; // 2 MB
-const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100 MB
+// 10 MB chunks by default; override via VITE_CHUNK_SIZE_MB in .env
+const CHUNK_SIZE = (Number(import.meta.env.VITE_CHUNK_SIZE_MB) || 10) * 1024 * 1024;
 const MAX_CHUNK_RETRIES = 3;
 
 function sleep(ms: number) {
@@ -36,15 +36,6 @@ function Upload() {
 
   const start = async () => {
     if (!file || !examId || choiceRulesError) return;
-
-    // Enforce size limit client-side
-    if (file.size > MAX_FILE_SIZE) {
-      setResult({
-        ok: false,
-        msg: `File is ${(file.size / (1024 * 1024)).toFixed(1)} MB, which exceeds the 100 MB maximum.`,
-      });
-      return;
-    }
 
     setResult(null);
     setUploading(true);
@@ -150,7 +141,7 @@ function Upload() {
           <div style={{ fontWeight: 500, marginBottom: 4 }}>
             Drop your ZIP file here or click to browse
           </div>
-          <div className="dropzone-hint">Up to 100 MB — split into 2 MB chunks automatically</div>
+          <div className="dropzone-hint">No size limit — split into 10 MB chunks automatically</div>
           <input
             ref={inputRef}
             type="file"
