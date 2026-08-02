@@ -12,6 +12,12 @@ export const Route = createFileRoute("/upload")({
 });
 
 const CHUNK_SIZE = 2 * 1024 * 1024; // 2 MB
+const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100 MB
+const MAX_CHUNK_RETRIES = 3;
+
+function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
 
 function Upload() {
   const nav = useNavigate();
@@ -30,6 +36,16 @@ function Upload() {
 
   const start = async () => {
     if (!file || !examId || choiceRulesError) return;
+
+    // Enforce size limit client-side
+    if (file.size > MAX_FILE_SIZE) {
+      setResult({
+        ok: false,
+        msg: `File is ${(file.size / (1024 * 1024)).toFixed(1)} MB, which exceeds the 100 MB maximum.`,
+      });
+      return;
+    }
+
     setResult(null);
     setUploading(true);
     setProgress(0);
@@ -41,16 +57,31 @@ function Upload() {
         const endByte = Math.min(startByte + CHUNK_SIZE, file.size);
         const blob = file.slice(startByte, endByte);
 
-        const response = await uploadChunk(blob, file.name, examId, i, totalChunks, getChoiceInfo(choiceRules));
-        setChunk(i + 1);
-        setProgress(Math.round(((i + 1) / totalChunks) * 100));
+        let lastError: unknown;
+        let ok = false;
+        for (let attempt = 1; attempt <= MAX_CHUNK_RETRIES; attempt++) {
+          try {
+            const response = await uploadChunk(blob, file.name, examId, i, totalChunks, getChoiceInfo(choiceRules));
+            lastError = undefined;
+            setChunk(i + 1);
+            setProgress(Math.round(((i + 1) / totalChunks) * 100));
 
-        // If we got a job_id on the final chunk, navigate to job detail
-        if (response.job_id && i + 1 === totalChunks) {
-          setUploading(false);
-          nav({ to: "/jobs/$id", params: { id: String(response.job_id) } });
-          return;
+            // If we got a job_id on the final chunk, navigate to job detail
+            if (response.job_id && i + 1 === totalChunks) {
+              setUploading(false);
+              nav({ to: "/jobs/$id", params: { id: String(response.job_id) } });
+              return;
+            }
+            ok = true;
+            break;
+          } catch (err) {
+            lastError = err;
+            if (attempt < MAX_CHUNK_RETRIES) {
+              await sleep(Math.min(1000 * attempt, 3000));
+            }
+          }
         }
+        if (!ok) throw lastError;
       }
 
       setUploading(false);

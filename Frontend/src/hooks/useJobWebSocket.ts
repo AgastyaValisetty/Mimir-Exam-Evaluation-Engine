@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
+import { WS_BASE } from "@/api/client";
 
 export interface JobProgressEvent {
   job_id: number;
@@ -9,8 +10,6 @@ export interface JobProgressEvent {
 }
 
 type MessageHandler = (data: JobProgressEvent) => void;
-
-const WS_BASE = (import.meta.env.VITE_WS_URL ?? "ws://localhost:5000").trim().replace(/\/+$/, "");
 
 /**
  * Hook to connect to the job progress WebSocket.

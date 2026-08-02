@@ -1,4 +1,4 @@
-import { api } from "./client";
+import { api, API_BASE } from "./client";
 
 export interface Job {
   id: number;
@@ -57,9 +57,7 @@ export async function getJobResults(id: number): Promise<JobResultsResponse> {
 }
 
 export function getJobDownloadUrl(id: number): string {
-  // Use the API client's base URL + the download path
-  const base = (import.meta.env.VITE_API_URL ?? "http://localhost:5000").trim().replace(/\/+$/, "");
-  return `${base}/jobs/${id}/download`;
+  return `${API_BASE}/jobs/${id}/download`;
 }
 
 export async function deleteJob(id: number): Promise<void> {

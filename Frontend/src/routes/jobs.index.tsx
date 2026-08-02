@@ -12,21 +12,31 @@ export const Route = createFileRoute("/jobs/")({
   component: JobsList,
 });
 
+const PAGE_SIZE = 20;
+
 function JobsList() {
   const nav = useNavigate();
   const [status, setStatus] = useState<string>("all");
   const [q, setQ] = useState("");
+  const [offset, setOffset] = useState(0);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["jobs", status, q],
+    queryKey: ["jobs", status, q, offset],
     queryFn: () =>
       getJobs({
         status: status === "all" ? undefined : status,
         q: q || undefined,
+        limit: PAGE_SIZE,
+        offset,
       }),
   });
 
   const jobs = data?.jobs ?? [];
+  const total = data?.total ?? 0;
+  const page = Math.floor(offset / PAGE_SIZE) + 1;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const hasPrev = offset > 0;
+  const hasNext = offset + PAGE_SIZE < total;
 
   return (
     <AppShell>
@@ -37,12 +47,18 @@ function JobsList() {
           className="input"
           placeholder="Search by exam ID…"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setOffset(0);
+          }}
         />
         <select
           className="select"
           value={status}
-          onChange={(e) => setStatus(e.target.value)}
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setOffset(0);
+          }}
         >
           <option value="all">All statuses</option>
           <option value="queued">Queued</option>
@@ -123,6 +139,27 @@ function JobsList() {
               ))}
             </tbody>
           </table>
+          <div className="pagination">
+            <span className="muted" style={{ fontSize: "var(--text-xs)" }}>
+              Page {page} of {totalPages} ({total} total)
+            </span>
+            <div className="row" style={{ gap: 8 }}>
+              <button
+                className="btn btn-secondary btn-sm"
+                disabled={!hasPrev}
+                onClick={() => setOffset((o) => Math.max(0, o - PAGE_SIZE))}
+              >
+                ← Prev
+              </button>
+              <button
+                className="btn btn-secondary btn-sm"
+                disabled={!hasNext}
+                onClick={() => setOffset((o) => o + PAGE_SIZE)}
+              >
+                Next →
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </AppShell>

@@ -1,6 +1,9 @@
 import axios from "axios";
 
-const API_BASE = (import.meta.env.VITE_API_URL ?? "http://localhost:5000").trim().replace(/\/+$/, "");
+export const API_BASE = (import.meta.env.VITE_API_URL ?? "http://localhost:5000").trim().replace(/\/+$/, "");
+
+/** WebSocket base URL derived from API_BASE (swap http→ws protocol). */
+export const WS_BASE = API_BASE.replace(/^http/, "ws");
 
 export const api = axios.create({
   baseURL: API_BASE,

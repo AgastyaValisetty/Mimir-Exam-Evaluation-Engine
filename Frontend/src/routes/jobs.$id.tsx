@@ -131,36 +131,12 @@ function JobDetail() {
         throw new Error(errData?.detail || `Download failed (${response.status})`);
       }
 
-      const reader = response.body?.getReader();
-      if (!reader) {
-        throw new Error("Response body is not readable");
-      }
+      setDownloadMsg("Preparing download...");
 
-      const contentLength = response.headers.get("content-length");
-      const totalBytes = contentLength ? parseInt(contentLength, 10) : 0;
-      let receivedBytes = 0;
-      const chunks: Uint8Array[] = [];
-
-      setDownloadMsg("Starting download...");
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) {
-          break;
-        }
-        if (value) {
-          chunks.push(value);
-          receivedBytes += value.length;
-          if (totalBytes > 0) {
-            const pct = Math.round((receivedBytes / totalBytes) * 100);
-            setDownloadMsg(`Downloading: ${pct}% (${(receivedBytes / (1024 * 1024)).toFixed(2)} MB of ${(totalBytes / (1024 * 1024)).toFixed(2)} MB)`);
-          } else {
-            setDownloadMsg(`Downloading: ${(receivedBytes / (1024 * 1024)).toFixed(2)} MB`);
-          }
-        }
-      }
-
-      const blob = new Blob(chunks, { type: "application/zip" });
+      // Use response.blob() — cleaner than manual chunk accumulation.
+      // The browser still holds the blob in memory, but avoids the
+      // intermediate Uint8Array[] concat overhead that could freeze the tab.
+      const blob = await response.blob();
       const blobUrl = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = blobUrl;

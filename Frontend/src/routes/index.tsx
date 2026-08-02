@@ -22,7 +22,7 @@ function Dashboard() {
   const { user } = useAuth();
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard-jobs"],
-    queryFn: () => getJobs({ limit: 5 }),
+    queryFn: () => getJobs({ limit: 1000 }),
   });
 
   const jobs = data?.jobs ?? [];
@@ -32,6 +32,7 @@ function Dashboard() {
   const active = jobs.filter(
     (j) => j.status === "queued" || j.status === "processing" || j.status === "retrying" || j.status === "pending",
   ).length;
+  // Recent jobs for the table — latest 5
   const recent = jobs.slice(0, 5);
 
   return (
