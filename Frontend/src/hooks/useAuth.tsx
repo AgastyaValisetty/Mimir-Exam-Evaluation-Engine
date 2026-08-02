@@ -25,7 +25,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [token, setToken] = useState<string | null>(() =>
-    typeof window !== "undefined" ? localStorage.getItem("mimir-token") : null,
+    typeof window !== "undefined" ? localStorage.getItem("kl-token") : null,
   );
   const [isLoading, setIsLoading] = useState(true);
 
@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then(setUser)
       .catch(() => {
         // Token invalid or expired — clear
-        localStorage.removeItem("mimir-token");
+        localStorage.removeItem("kl-token");
         setToken(null);
         setUser(null);
       })
@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (username: string, password: string) => {
     const res = await apiLogin(username, password);
-    localStorage.setItem("mimir-token", res.token);
+    localStorage.setItem("kl-token", res.token);
     setToken(res.token);
 
     // Fetch full profile
@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem("mimir-token");
+    localStorage.removeItem("kl-token");
     setToken(null);
     setUser(null);
   }, []);
@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const resetPassword = useCallback(
     async (newPassword: string) => {
       const res = await apiResetPassword(newPassword);
-      localStorage.setItem("mimir-token", res.token);
+      localStorage.setItem("kl-token", res.token);
       setToken(res.token);
       // Re-fetch profile after password reset
       const profile = await getMe();

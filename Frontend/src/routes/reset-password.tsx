@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Set your password — Mimir" }] }),
+  head: () => ({ meta: [{ title: "Set your password — KL AI Exam Evaluator" }] }),
   component: ResetPassword,
 });
 

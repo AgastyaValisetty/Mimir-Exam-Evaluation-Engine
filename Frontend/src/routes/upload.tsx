@@ -1,13 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { AppShell, PageHeader } from "@/components/mimir/AppShell";
-import { IconUpload, IconFile, IconCheck, IconAlert } from "@/components/mimir/Icons";
+import { AppShell, PageHeader } from "@/components/app/AppShell";
+import { IconUpload, IconFile, IconCheck, IconAlert } from "@/components/app/Icons";
 import { uploadChunk } from "@/api/uploads";
 import { formatBytes } from "@/lib/format";
-import { ChoiceRulesEditor, getChoiceInfo, getChoiceRulesError, type ChoiceRuleDraft } from "@/components/mimir/ChoiceRulesEditor";
+import { ChoiceRulesEditor, getChoiceInfo, getChoiceRulesError, type ChoiceRuleDraft } from "@/components/app/ChoiceRulesEditor";
 
 export const Route = createFileRoute("/upload")({
-  head: () => ({ meta: [{ title: "Upload exam — Mimir" }] }),
+  head: () => ({ meta: [{ title: "Upload exam — KL AI Exam Evaluator" }] }),
   component: Upload,
 });
 

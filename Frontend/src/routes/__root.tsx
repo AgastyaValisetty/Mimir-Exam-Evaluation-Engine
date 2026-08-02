@@ -58,14 +58,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mimir — Wisdom in evaluation" },
+      { title: "KL AI Exam Evaluator" },
       {
         name: "description",
         content:
-          "Mimir evaluates university exams with the omniscience of the god of wisdom. An internal faculty tool for uploading, processing, and reviewing exam jobs.",
+          "KL AI Exam Evaluator — upload, process, and review exam papers with AI-powered evaluation.",
       },
-      { name: "author", content: "Mimir" },
-      { property: "og:title", content: "Mimir — Wisdom in evaluation" },
+      { name: "author", content: "KL AI Exam Evaluator" },
+      { property: "og:title", content: "KL AI Exam Evaluator" },
       {
         property: "og:description",
         content: "Internal evaluation platform for university faculty.",
@@ -108,7 +108,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const stored = localStorage.getItem("mimir-theme");
+    const stored = localStorage.getItem("kl-theme");
     const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const theme = stored ?? (prefers ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);

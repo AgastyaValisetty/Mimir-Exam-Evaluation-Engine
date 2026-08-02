@@ -1,14 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { AppShell, PageHeader } from "@/components/mimir/AppShell";
+import { AppShell, PageHeader } from "@/components/app/AppShell";
 import { useTheme } from "@/hooks/useTheme";
 import { useAuth } from "@/hooks/useAuth";
 import { formatDate } from "@/lib/format";
-import { IconLogout, IconMoon, IconSun, IconDownload } from "@/components/mimir/Icons";
+import { IconLogout, IconMoon, IconSun, IconDownload } from "@/components/app/Icons";
 import { updateSettings, type UpdateSettingsRequest } from "@/api/auth";
 import { useState, useEffect } from "react";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "Profile — Mimir" }] }),
+  head: () => ({ meta: [{ title: "Profile — KL AI Exam Evaluator" }] }),
   component: Profile,
 });
 
@@ -52,7 +52,7 @@ function Profile() {
 
   return (
     <AppShell>
-      <PageHeader title="Profile" subtitle="Your Mimir account details." />
+      <PageHeader title="Profile" subtitle="Your account details." />
 
       <div className="card mb-6">
         <div className="row mb-6">

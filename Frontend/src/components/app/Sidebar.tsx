@@ -37,7 +37,7 @@ export function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-brand">
         <img src="/KL_Logo.png" alt="College Logo" className="sidebar-brand-logo" />
-        <span>Mimir</span>
+        <span>KL AI Exam Evaluator</span>
       </div>
 
       <nav className="sidebar-nav">

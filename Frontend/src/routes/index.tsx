@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AppShell, PageHeader } from "@/components/mimir/AppShell";
-import { StatusBadge } from "@/components/mimir/Badge";
-import { IconUpload, IconInbox } from "@/components/mimir/Icons";
+import { AppShell, PageHeader } from "@/components/app/AppShell";
+import { StatusBadge } from "@/components/app/Badge";
+import { IconUpload, IconInbox } from "@/components/app/Icons";
 import { useAuth } from "@/hooks/useAuth";
 import { getJobs } from "@/api/jobs";
 import { relativeTime } from "@/lib/format";

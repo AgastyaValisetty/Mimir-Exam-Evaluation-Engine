@@ -4,7 +4,7 @@ type Theme = "light" | "dark";
 
 function readInitial(): Theme {
   if (typeof window === "undefined") return "light";
-  const stored = window.localStorage.getItem("mimir-theme") as Theme | null;
+  const stored = window.localStorage.getItem("kl-theme") as Theme | null;
   if (stored === "light" || stored === "dark") return stored;
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
@@ -22,7 +22,7 @@ export function useTheme() {
     setTheme((t) => {
       const next: Theme = t === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      window.localStorage.setItem("mimir-theme", next);
+      window.localStorage.setItem("kl-theme", next);
       return next;
     });
   };

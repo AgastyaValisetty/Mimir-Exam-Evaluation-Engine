@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 
-/* Mimir Design System — plain CSS, no Tailwind utilities in components */
+/* KL AI Exam Evaluator Design System — plain CSS, no Tailwind utilities in components */
 
 :root {
   --bg: #f5f5f4;

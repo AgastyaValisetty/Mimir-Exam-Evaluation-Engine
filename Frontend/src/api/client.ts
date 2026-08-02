@@ -13,7 +13,7 @@ export const api = axios.create({
 // Request interceptor: inject Bearer token from localStorage
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
-    const token = localStorage.getItem("mimir-token");
+    const token = localStorage.getItem("kl-token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -31,7 +31,7 @@ api.interceptors.response.use(
       typeof window !== "undefined" &&
       !window.location.pathname.startsWith("/login")
     ) {
-      localStorage.removeItem("mimir-token");
+      localStorage.removeItem("kl-token");
       window.location.href = "/login";
     }
     return Promise.reject(err);

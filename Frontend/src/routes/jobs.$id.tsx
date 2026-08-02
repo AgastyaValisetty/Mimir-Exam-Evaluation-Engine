@@ -1,20 +1,20 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { AppShell, PageHeader } from "@/components/mimir/AppShell";
-import { StatusBadge, StepBadge } from "@/components/mimir/Badge";
+import { AppShell, PageHeader } from "@/components/app/AppShell";
+import { StatusBadge, StepBadge } from "@/components/app/Badge";
 import {
   IconArrowLeft,
   IconDownload,
   IconRefresh,
-} from "@/components/mimir/Icons";
+} from "@/components/app/Icons";
 import { getJob, retryJob, getJobDownloadUrl } from "@/api/jobs";
 import { formatDateTime } from "@/lib/format";
 import { useState, useCallback, useEffect } from "react";
 import { useJobWebSocket, type JobProgressEvent } from "@/hooks/useJobWebSocket";
-import type { JobStep } from "@/lib/mimir-data";
+import type { JobStep } from "@/lib/kl-data";
 
 export const Route = createFileRoute("/jobs/$id")({
-  head: ({ params }) => ({ meta: [{ title: `Job #${params.id} — Mimir` }] }),
+  head: ({ params }) => ({ meta: [{ title: `Job #${params.id} — KL AI Exam Evaluator` }] }),
   component: JobDetail,
   notFoundComponent: () => (
     <AppShell>
@@ -122,7 +122,7 @@ function JobDetail() {
   const handleDownload = async () => {
     try {
       const url = getJobDownloadUrl(jobId);
-      const token = localStorage.getItem("mimir-token");
+      const token = localStorage.getItem("kl-token");
       const response = await fetch(url, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });

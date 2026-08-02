@@ -1,4 +1,4 @@
-import type { JobStatus, JobStep } from "@/lib/mimir-data";
+import type { JobStatus, JobStep } from "@/lib/kl-data";
 
 export function StatusBadge({ status }: { status: JobStatus }) {
   return <span className={`badge badge-${status}`}>{status}</span>;

@@ -1,4 +1,4 @@
-import { IconPlus, IconTrash } from "@/components/mimir/Icons";
+import { IconPlus, IconTrash } from "@/components/app/Icons";
 
 type PickNRule = { type: "pick_n"; n: number; from: string };
 type OrGroup = { label: string; qids: string };

@@ -1,5 +1,5 @@
 import { api } from "./client";
-import type { ChoiceInfo } from "@/components/mimir/ChoiceRulesEditor";
+import type { ChoiceInfo } from "@/components/app/ChoiceRulesEditor";
 
 export interface UploadChunkResult {
   status: string;

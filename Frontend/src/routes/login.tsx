@@ -2,10 +2,10 @@ import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router"
 import { useState } from "react";
 import { useTheme } from "@/hooks/useTheme";
 import { useAuth } from "@/hooks/useAuth";
-import { IconMoon, IconSun } from "@/components/mimir/Icons";
+import { IconMoon, IconSun } from "@/components/app/Icons";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Sign in — Mimir" }] }),
+  head: () => ({ meta: [{ title: "Sign in — KL AI Exam Evaluator" }] }),
   component: Login,
 });
 
@@ -56,8 +56,8 @@ function Login() {
         </button>
       </div>
       <form className="auth-card" onSubmit={onSubmit}>
-        <div className="auth-brand">Mimir</div>
-        <p className="auth-tagline">Wisdom in evaluation.</p>
+        <div className="auth-brand">KL AI Exam Evaluator</div>
+        <p className="auth-tagline">Powering smarter evaluation.</p>
 
         <div className="field">
           <label className="label" htmlFor="username">Username</label>

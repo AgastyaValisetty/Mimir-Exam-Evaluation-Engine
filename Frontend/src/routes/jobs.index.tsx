@@ -1,14 +1,14 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { AppShell, PageHeader } from "@/components/mimir/AppShell";
-import { StatusBadge } from "@/components/mimir/Badge";
-import { IconInbox } from "@/components/mimir/Icons";
+import { AppShell, PageHeader } from "@/components/app/AppShell";
+import { StatusBadge } from "@/components/app/Badge";
+import { IconInbox } from "@/components/app/Icons";
 import { getJobs, type Job } from "@/api/jobs";
 import { formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/jobs/")({
-  head: () => ({ meta: [{ title: "Jobs — Mimir" }] }),
+  head: () => ({ meta: [{ title: "Jobs — KL AI Exam Evaluator" }] }),
   component: JobsList,
 });
 

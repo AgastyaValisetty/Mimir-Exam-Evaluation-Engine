@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { AppShell, PageHeader } from "@/components/mimir/AppShell";
-import { IconPlus, IconTrash } from "@/components/mimir/Icons";
+import { AppShell, PageHeader } from "@/components/app/AppShell";
+import { IconPlus, IconTrash } from "@/components/app/Icons";
 import { getUsers, createUser, deleteUser, type User } from "@/api/users";
 import { formatDate } from "@/lib/format";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "User management — Mimir" }] }),
+  head: () => ({ meta: [{ title: "User management — KL AI Exam Evaluator" }] }),
   component: Admin,
 });
 
