@@ -84,6 +84,20 @@ export function Sidebar() {
           <IconLogout />
           <span>Sign out</span>
         </button>
+
+        <div style={{
+          marginTop: "12px",
+          padding: "10px 8px 4px",
+          borderTop: "1px solid var(--border)",
+          fontSize: "11px",
+          color: "var(--text-tertiary)",
+          lineHeight: 1.45,
+        }}>
+          <div style={{ fontWeight: 600, color: "var(--text-secondary)", fontSize: "11px" }}>Valisetty Robotics</div>
+          <div>Agastya Valisetty</div>
+          <div>Ph: +91 7075943035</div>
+          <div style={{ wordBreak: "break-all" }}>valisettyagastya00@gmail.com</div>
+        </div>
       </div>
     </aside>
   );

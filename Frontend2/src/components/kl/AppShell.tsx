@@ -8,7 +8,30 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="app-shell">
       <Sidebar />
       <main className="main">
-        <div className="main-inner">{children}</div>
+        <div className="main-inner">
+          {children}
+          <footer style={{
+            marginTop: "48px",
+            paddingTop: "16px",
+            borderTop: "1px solid var(--border)",
+            fontSize: "12px",
+            color: "var(--text-tertiary)",
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "12px",
+          }}>
+            <div>
+              <span style={{ fontWeight: 600, color: "var(--text-secondary)" }}>Valisetty Robotics</span>
+              <span style={{ margin: "0 6px" }}>·</span>
+              <span>Agastya Valisetty</span>
+            </div>
+            <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              <span>Ph: +91 7075943035</span>
+              <span>Email: <a href="mailto:valisettyagastya00@gmail.com" style={{ color: "inherit", textDecoration: "underline" }}>valisettyagastya00@gmail.com</a></span>
+            </div>
+          </footer>
+        </div>
       </main>
       {/* Global job-completion toasts (bottom-right) */}
       <JobNotificationBridge />
