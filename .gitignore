@@ -5,3 +5,15 @@ pitch_ppt_plan.md
 arch.md
 test.py
 stuff_to_fix.md
+
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.wrangler/
+__pycache__/
+*.pyc
+outputs/
+logs/
